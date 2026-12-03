@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brand Misalignment — Interactive Student Activity</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-focus: #3b82f6;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    /* Top Header & Progress Bar */
+    .top-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .top-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .brand-badge span.tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .save-status {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-right: 4px;
+    }
+
+    .save-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: #cbd5e1;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-subtle);
+      color: var(--text-main);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+    }
+
+    /* Activity Overview Card */
+    .overview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .overview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .overview-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .overview-prompt {
+      font-size: 1rem;
+      color: var(--text-muted);
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin-bottom: 20px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 13px;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--text-main);
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    /* Navigation Controls & Section Tabs */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+    }
+
+    .view-toggle button {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .view-toggle button.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .section-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: #94a3b8;
+      color: var(--text-main);
+    }
+
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill-status {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+    }
+
+    .pill.active .pill-status {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .pill.completed .pill-status {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .section-card.visible {
+      display: block;
+    }
+
+    body.view-all .section-card {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-number {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .guiding-questions {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .guiding-questions-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .guiding-questions ul {
+      padding-left: 20px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .guiding-questions li + li {
+      margin-top: 4px;
+    }
+
+    /* Interactive Dimension Tags (Section 3 Helper) */
+    .tag-selector {
+      margin-bottom: 16px;
+    }
+
+    .tag-selector-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .tag-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chip.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Tip Accordion */
+    .tip-box {
+      margin-bottom: 16px;
+    }
+
+    .tip-toggle {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tip-toggle:hover {
+      text-decoration: underline;
+    }
+
+    .tip-content {
+      display: none;
+      margin-top: 8px;
+      padding: 12px 14px;
+      background: var(--warning-soft);
+      border-left: 3px solid var(--warning);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.88rem;
+      color: #78350f;
+    }
+
+    .tip-content.open {
+      display: block;
+    }
+
+    /* Textarea & Stats */
+    .response-area label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 165px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-main);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      resize: vertical;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    textarea:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .textarea-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    .section-nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    body.view-all .section-nav-buttons {
+      display: none;
+    }
+
+    /* Bottom Action Bar */
+    .bottom-summary-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 780px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      font-size: 0.95rem;
+    }
+
+    .summary-meta {
+      background: var(--surface-subtle);
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .summary-item {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .summary-item h4 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .summary-item p {
+      white-space: pre-wrap;
+      color: var(--text-main);
+    }
+
+    .summary-empty {
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    .modal-footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      .top-bar, .controls-bar, .section-pills, .tip-box, .section-nav-buttons, .bottom-summary-bar, .modal-footer {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .section-card {
+        display: block !important;
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+      textarea {
+        border: none;
+        background: transparent;
+        padding: 0;
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Bar -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-badge">
+        <span class="tag">Activity</span>
+      </div>
+      <div class="top-actions">
+        <span class="save-status" id="saveStatus">
+          <span class="save-dot"></span> Auto-saved
+        </span>
+        <button type="button" class="btn btn-ghost" id="resetBtn" title="Clear all inputs">Reset</button>
+        <button type="button" class="btn btn-primary" id="openSummaryBtn">Preview &amp; Export</button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Overview & Student Metadata -->
+    <section class="overview-card">
+      <div class="overview-header">
+        <div>
+          <h1 class="overview-title">Brand Misalignment Case Analysis</h1>
+        </div>
+        <div id="completionBadge" style="font-size: 0.85rem; font-weight: 700; color: var(--primary); background: var(--primary-soft); padding: 6px 12px; border-radius: 999px;">
+          0 of 5 Sections Completed
+        </div>
+      </div>
+
+      <div class="overview-prompt">
+        <strong>Instructions:</strong> Individually, select a real-world brand that launched a product or campaign in the last 3 years that misaligned with its brand identity, values, or audience. Answer the 5 sections below.
+      </div>
+
+      <div class="meta-grid">
+        <div class="input-group">
+          <label for="studentName">Student Name</label>
+          <input type="text" id="studentName" placeholder="Enter your full name" />
+        </div>
+        <div class="input-group">
+          <label for="selectedBrand">Selected Brand</label>
+          <input type="text" id="selectedBrand" placeholder="e.g., Jaguar, Sonos, Bumble, Duolingo..." />
+        </div>
+        <div class="input-group">
+          <label for="campaignName">Product or Campaign</label>
+          <input type="text" id="campaignName" placeholder="e.g., Rebrand, App Redesign, Ad Campaign..." />
+        </div>
+      </div>
+    </section>
+
+    <!-- View Mode & Section Navigation -->
+    <div class="controls-bar">
+      <div class="view-toggle" role="group" aria-label="Layout Mode">
+        <button type="button" id="stepViewBtn" class="active">Step-by-Step View</button>
+        <button type="button" id="allViewBtn">View All Sections</button>
+      </div>
+      <div style="font-size: 0.85rem; color: var(--text-muted);">
+        Click any subtopic below to jump directly to it
+      </div>
+    </div>
+
+    <nav class="section-pills" id="sectionPills" aria-label="Subtopic Sections">
+      <button type="button" class="pill active" data-target="1">
+        <span class="pill-status" id="pill-status-1">1</span>
+        1. What happened?
+      </button>
+      <button type="button" class="pill" data-target="2">
+        <span class="pill-status" id="pill-status-2">2</span>
+        2. Brand's intent
+      </button>
+      <button type="button" class="pill" data-target="3">
+        <span class="pill-status" id="pill-status-3">3</span>
+        3. How it misaligned
+      </button>
+      <button type="button" class="pill" data-target="4">
+        <span class="pill-status" id="pill-status-4">4</span>
+        4. The reaction
+      </button>
+      <button type="button" class="pill" data-target="5">
+        <span class="pill-status" id="pill-status-5">5</span>
+        5. Recommendations
+      </button>
+    </nav>
+
+    <!-- Section 1 -->
+    <article class="section-card visible" id="section-1" data-section="1">
+      <div class="section-header">
+        <div>
+          <span class="section-number">Subtopic 1 of 5</span>
+          <h2 class="section-title">1. What happened?</h2>
+        </div>
+      </div>
+
+      <div class="guiding-questions">
+        <div class="guiding-questions-label">Prompt &amp; Guiding Points</div>
+        <ul>
+          <li>Describe the campaign, product, or initiative.</li>
+        </ul>
+      </div>
+
+      <div class="tip-box">
+        <button type="button" class="tip-toggle" onclick="toggleTip('tip-1')">💡 Need a prompt starter?</button>
+        <div class="tip-content" id="tip-1">
+          Include key facts: When did it launch? What was the core message, visual identity, product feature, or partner involved? Keep this section objective before analyzing the fallout.
+        </div>
+      </div>
+
+      <div class="response-area">
+        <label for="answer-1">Your Analysis</label>
+        <textarea id="answer-1" data-sec="1" placeholder="Describe the campaign, product, or initiative in detail..."></textarea>
+        <div class="textarea-footer">
+          <span id="status-1">Not started</span>
+          <span id="count-1">0 words</span>
+        </div>
+      </div>
+
+      <div class="section-nav-buttons">
+        <span></span>
+        <button type="button" class="btn btn-primary" onclick="goToSection(2)">Next: 2. Brand's Intent &rarr;</button>
+      </div>
+    </article>
+
+    <!-- Section 2 -->
+    <article class="section-card" id="section-2" data-section="2">
+      <div class="section-header">
+        <div>
+          <span class="section-number">Subtopic 2 of 5</span>
+          <h2 class="section-title">2. What was the brand's intent?</h2>
+        </div>
+      </div>
+
+      <div class="guiding-questions">
+        <div class="guiding-questions-label">Prompt &amp; Guiding Points</div>
+        <ul>
+          <li>What were they trying to achieve?</li>
+          <li>Who was the target?</li>
+        </ul>
+      </div>
+
+      <div class="tip-box">
+        <button type="button" class="tip-toggle" onclick="toggleTip('tip-2')">💡 Need a prompt starter?</button>
+        <div class="tip-content" id="tip-2">
+          Consider business goals (e.g., attracting Gen Z, entering a new market category, modernizing a legacy image, driving app subscriptions) and compare their intended audience against their existing loyal customer base.
+        </div>
+      </div>
+
+      <div class="response-area">
+        <label for="answer-2">Your Analysis</label>
+        <textarea id="answer-2" data-sec="2" placeholder="Explain the strategic goals and target audience behind the launch..."></textarea>
+        <div class="textarea-footer">
+          <span id="status-2">Not started</span>
+          <span id="count-2">0 words</span>
+        </div>
+      </div>
+
+      <div class="section-nav-buttons">
+        <button type="button" class="btn" onclick="goToSection(1)">&larr; Previous</button>
+        <button type="button" class="btn btn-primary" onclick="goToSection(3)">Next: 3. How It Misaligned &rarr;</button>
+      </div>
+    </article>
+
+    <!-- Section 3 -->
+    <article class="section-card" id="section-3" data-section="3">
+      <div class="section-header">
+        <div>
+          <span class="section-number">Subtopic 3 of 5</span>
+          <h2 class="section-title">3. How did it misalign with the brand?</h2>
+        </div>
+      </div>
+
+      <div class="guiding-questions">
+        <div class="guiding-questions-label">Prompt &amp; Guiding Points</div>
+        <ul>
+          <li>Did it clash with core brand values, audience expectations, tone, or history?</li>
+          <li>What assumptions did the brand make that backfired?</li>
+        </ul>
+      </div>
+
+      <div class="tag-selector">
+        <span class="tag-selector-label">Select the primary areas of misalignment (optional tags):</span>
+        <div class="tag-chips" id="misalignmentChips">
+          <button type="button" class="chip" data-tag="Core Brand Values">Core Brand Values</button>
+          <button type="button" class="chip" data-tag="Audience Expectations">Audience Expectations</button>
+          <button type="button" class="chip" data-tag="Brand Tone & Voice">Brand Tone &amp; Voice</button>
+          <button type="button" class="chip" data-tag="Brand History & Heritage">Brand History &amp; Heritage</button>
+          <button type="button" class="chip" data-tag="Product Quality / Utility">Product Quality / Utility</button>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <button type="button" class="tip-toggle" onclick="toggleTip('tip-3')">💡 Need a prompt starter?</button>
+        <div class="tip-content" id="tip-3">
+          Identify the blind spot: Did leadership assume loyal customers wouldn't care, misread cultural sentiment, or abandon the very traits that made the brand trustworthy in the first place?
+        </div>
+      </div>
+
+      <div class="response-area">
+        <label for="answer-3">Your Analysis</label>
+        <textarea id="answer-3" data-sec="3" placeholder="Analyze the disconnect between the initiative and the brand's identity, plus the assumptions that backfired..."></textarea>
+        <div class="textarea-footer">
+          <span id="status-3">Not started</span>
+          <span id="count-3">0 words</span>
+        </div>
+      </div>
+
+      <div class="section-nav-buttons">
+        <button type="button" class="btn" onclick="goToSection(2)">&larr; Previous</button>
+        <button type="button" class="btn btn-primary" onclick="goToSection(4)">Next: 4. The Reaction &rarr;</button>
+      </div>
+    </article>
+
+    <!-- Section 4 -->
+    <article class="section-card" id="section-4" data-section="4">
+      <div class="section-header">
+        <div>
+          <span class="section-number">Subtopic 4 of 5</span>
+          <h2 class="section-title">4. What was the reaction?</h2>
+        </div>
+      </div>
+
+      <div class="guiding-questions">
+        <div class="guiding-questions-label">Prompt &amp; Guiding Points</div>
+        <ul>
+          <li>Public/media/customer response?</li>
+          <li>Short-term or long-term consequences?</li>
+        </ul>
+      </div>
+
+      <div class="tip-box">
+        <button type="button" class="tip-toggle" onclick="toggleTip('tip-4')">💡 Need a prompt starter?</button>
+        <div class="tip-content" id="tip-4">
+          Look at social media backlash, press coverage, boycotts, stock price dips, executive apologies, product recalls, or lasting damage to brand equity and customer trust.
+        </div>
+      </div>
+
+      <div class="response-area">
+        <label for="answer-4">Your Analysis</label>
+        <textarea id="answer-4" data-sec="4" placeholder="Detail the public, media, and customer backlash along with short-term and long-term business impacts..."></textarea>
+        <div class="textarea-footer">
+          <span id="status-4">Not started</span>
+          <span id="count-4">0 words</span>
+        </div>
+      </div>
+
+      <div class="section-nav-buttons">
+        <button type="button" class="btn" onclick="goToSection(3)">&larr; Previous</button>
+        <button type="button" class="btn btn-primary" onclick="goToSection(5)">Next: 5. Recommendations &rarr;</button>
+      </div>
+    </article>
+
+    <!-- Section 5 -->
+    <article class="section-card" id="section-5" data-section="5">
+      <div class="section-header">
+        <div>
+          <span class="section-number">Subtopic 5 of 5</span>
+          <h2 class="section-title">5. What would you recommend?</h2>
+        </div>
+      </div>
+
+      <div class="guiding-questions">
+        <div class="guiding-questions-label">Prompt &amp; Guiding Points</div>
+        <ul>
+          <li>How could the brand have done it differently?</li>
+          <li>What would a better-aligned strategy look like?</li>
+        </ul>
+      </div>
+
+      <div class="tip-box">
+        <button type="button" class="tip-toggle" onclick="toggleTip('tip-5')">💡 Need a prompt starter?</button>
+        <div class="tip-content" id="tip-5">
+          Propose concrete, actionable steps: How could they achieve their original business goal (from Section 2) while staying authentic to their core audience and brand values?
+        </div>
+      </div>
+
+      <div class="response-area">
+        <label for="answer-5">Your Analysis</label>
+        <textarea id="answer-5" data-sec="5" placeholder="Outline what the brand should have done differently and describe a better-aligned strategic approach..."></textarea>
+        <div class="textarea-footer">
+          <span id="status-5">Not started</span>
+          <span id="count-5">0 words</span>
+        </div>
+      </div>
+
+      <div class="section-nav-buttons">
+        <button type="button" class="btn" onclick="goToSection(4)">&larr; Previous</button>
+        <button type="button" class="btn btn-primary" onclick="openSummaryModal()">Review &amp; Export Answers</button>
+      </div>
+    </article>
+
+    <!-- Bottom Summary Bar -->
+    <div class="bottom-summary-bar">
+      <div>
+        <strong style="display: block; font-size: 0.98rem;">Ready to submit or share your work?</strong>
+        <span style="font-size: 0.85rem; color: var(--text-muted);">Preview all 5 sections together, copy your responses, download a text file, or print to PDF.</span>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn" onclick="window.print()">Print / Save PDF</button>
+        <button type="button" class="btn btn-primary" onclick="openSummaryModal()">Preview &amp; Export</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Summary & Export Modal -->
+  <div class="modal-backdrop" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Completed Activity Summary</h3>
+        <button type="button" class="btn btn-ghost" onclick="closeSummaryModal()" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="summaryContent"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn" onclick="copySummaryText()">Copy to Clipboard</button>
+        <button type="button" class="btn" onclick="downloadTxt()">Download .TXT</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'brand_misalignment_activity_v1';
+    let currentSection = 1;
+
+    const sectionTitles = {
+      1: "1. What happened?",
+      2: "2. What was the brand's intent?",
+      3: "3. How did it misalign with the brand?",
+      4: "4. What was the reaction?",
+      5: "5. What would you recommend?"
+    };
+
+    // Initialize state
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (!saved) return;
+
+        if (saved.studentName) document.getElementById('studentName').value = saved.studentName;
+        if (saved.selectedBrand) document.getElementById('selectedBrand').value = saved.selectedBrand;
+        if (saved.campaignName) document.getElementById('campaignName').value = saved.campaignName;
+
+        for (let i = 1; i <= 5; i++) {
+          const el = document.getElementById(`answer-${i}`);
+          if (saved.answers && saved.answers[i]) {
+            el.value = saved.answers[i];
+          }
+        }
+
+        if (Array.isArray(saved.tags)) {
+          document.querySelectorAll('#misalignmentChips .chip').forEach(chip => {
+            if (saved.tags.includes(chip.dataset.tag)) {
+              chip.classList.add('selected');
+            }
+          });
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+      updateAllMetrics();
+    }
+
+    function saveState() {
+      const selectedTags = Array.from(document.querySelectorAll('#misalignmentChips .chip.selected'))
+        .map(c => c.dataset.tag);
+
+      const data = {
+        studentName: document.getElementById('studentName').value,
+        selectedBrand: document.getElementById('selectedBrand').value,
+        campaignName: document.getElementById('campaignName').value,
+        tags: selectedTags,
+        answers: {
+          1: document.getElementById('answer-1').value,
+          2: document.getElementById('answer-2').value,
+          3: document.getElementById('answer-3').value,
+          4: document.getElementById('answer-4').value,
+          5: document.getElementById('answer-5').value
+        }
+      };
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        const statusEl = document.getElementById('saveStatus');
+        statusEl.innerHTML = '<span class="save-dot"></span> Saved just now';
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    function countWords(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return 0;
+      return trimmed.split(/\s+/).length;
+    }
+
+    function updateAllMetrics() {
+      let completedCount = 0;
+
+      for (let i = 1; i <= 5; i++) {
+        const text = document.getElementById(`answer-${i}`).value;
+        const words = countWords(text);
+        const countEl = document.getElementById(`count-${i}`);
+        const statusEl = document.getElementById(`status-${i}`);
+        const pill = document.querySelector(`.pill[data-target="${i}"]`);
+        const pillStatus = document.getElementById(`pill-status-${i}`);
+
+        countEl.textContent = `${words} ${words === 1 ? 'word' : 'words'}`;
+
+        if (words >= 10) {
+          completedCount++;
+          statusEl.textContent = 'Completed';
+          statusEl.style.color = 'var(--success)';
+          pill.classList.add('completed');
+          pillStatus.textContent = '✓';
+        } else if (words > 0) {
+          statusEl.textContent = 'In progress';
+          statusEl.style.color = 'var(--warning)';
+          pill.classList.remove('completed');
+          pillStatus.textContent = i;
+        } else {
+          statusEl.textContent = 'Not started';
+          statusEl.style.color = 'var(--text-light)';
+          pill.classList.remove('completed');
+          pillStatus.textContent = i;
+        }
+      }
+
+      const pct = Math.round((completedCount / 5) * 100);
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('completionBadge').textContent = `${completedCount} of 5 Sections Completed`;
+    }
+
+    function goToSection(num) {
+      currentSection = num;
+
+      // Update pills
+      document.querySelectorAll('.pill').forEach(p => {
+        p.classList.toggle('active', Number(p.dataset.target) === num);
+      });
+
+      // Update cards
+      document.querySelectorAll('.section-card').forEach(card => {
+        card.classList.toggle('visible', Number(card.dataset.section) === num);
+      });
+
+      const targetCard = document.getElementById(`section-${num}`);
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function toggleTip(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('open');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function buildSummaryHTML() {
+      const name = document.getElementById('studentName').value.trim() || 'Not specified';
+      const brand = document.getElementById('selectedBrand').value.trim() || 'Not specified';
+      const campaign = document.getElementById('campaignName').value.trim() || 'Not specified';
+      const selectedTags = Array.from(document.querySelectorAll('#misalignmentChips .chip.selected'))
+        .map(c => c.dataset.tag);
+
+      let html = `
+        <div class="summary-meta">
+          <div><strong>Student:</strong> ${escapeHtml(name)}</div>
+          <div><strong>Brand:</strong> ${escapeHtml(brand)}</div>
+          <div><strong>Initiative:</strong> ${escapeHtml(campaign)}</div>
+        </div>
+      `;
+
+      for (let i = 1; i <= 5; i++) {
+        const ans = document.getElementById(`answer-${i}`).value.trim();
+        html += `<div class="summary-item"><h4>${sectionTitles[i]}</h4>`;
+        if (i === 3 && selectedTags.length > 0) {
+          html += `<div style="margin-bottom:8px; font-size:0.85rem; color:var(--text-muted);"><strong>Misalignment Areas:</strong> ${escapeHtml(selectedTags.join(', '))}</div>`;
+        }
+        if (ans) {
+          html += `<p>${escapeHtml(ans)}</p>`;
+        } else {
+          html += `<p class="summary-empty">No response entered yet.</p>`;
+        }
+        html += `</div>`;
+      }
+      return html;
+    }
+
+    function buildPlainTextSummary() {
+      const name = document.getElementById('studentName').value.trim() || 'Not specified';
+      const brand = document.getElementById('selectedBrand').value.trim() || 'Not specified';
+      const campaign = document.getElementById('campaignName').value.trim() || 'Not specified';
+      const selectedTags = Array.from(document.querySelectorAll('#misalignmentChips .chip.selected'))
+        .map(c => c.dataset.tag);
+
+      let lines = [
+        'ACTIVITY: BRAND MISALIGNMENT',
+        '========================================',
+        `Student Name: ${name}`,
+        `Selected Brand: ${brand}`,
+        `Product or Campaign: ${campaign}`,
+        '========================================',
+        ''
+      ];
+
+      for (let i = 1; i <= 5; i++) {
+        const ans = document.getElementById(`answer-${i}`).value.trim() || '[No response entered]';
+        lines.push(sectionTitles[i]);
+        if (i === 3 && selectedTags.length > 0) {
+          lines.push(`Misalignment Areas: ${selectedTags.join(', ')}`);
+        }
+        lines.push(ans);
+        lines.push('');
+      }
+
+      return lines.join('\n');
+    }
+
+    function openSummaryModal() {
+      document.getElementById('summaryContent').innerHTML = buildSummaryHTML();
+      document.getElementById('summaryModal').classList.add('open');
+    }
+
+    function closeSummaryModal() {
+      document.getElementById('summaryModal').classList.remove('open');
+    }
+
+    function copySummaryText() {
+      const text = buildPlainTextSummary();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Copied formatted responses to clipboard!');
+      }).catch(() => {
+        showToast('Unable to copy automatically. Please select and copy manually.');
+      });
+    }
+
+    function downloadTxt() {
+      const text = buildPlainTextSummary();
+      const brandSlug = (document.getElementById('selectedBrand').value.trim() || 'analysis')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-');
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `brand-misalignment-${brandSlug}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded .TXT summary!');
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const target = Number(pill.dataset.target);
+        goToSection(target);
+      });
+    });
+
+    document.getElementById('stepViewBtn').addEventListener('click', () => {
+      document.body.classList.remove('view-all');
+      document.getElementById('stepViewBtn').classList.add('active');
+      document.getElementById('allViewBtn').classList.remove('active');
+      goToSection(currentSection);
+    });
+
+    document.getElementById('allViewBtn').addEventListener('click', () => {
+      document.body.classList.add('view-all');
+      document.getElementById('allViewBtn').classList.add('active');
+      document.getElementById('stepViewBtn').classList.remove('active');
+    });
+
+    document.querySelectorAll('#misalignmentChips .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('selected');
+        saveState();
+      });
+    });
+
+    ['studentName', 'selectedBrand', 'campaignName', 'answer-1', 'answer-2', 'answer-3', 'answer-4', 'answer-5'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        updateAllMetrics();
+        saveState();
+      });
+    });
+
+    document.getElementById('openSummaryBtn').addEventListener('click', openSummaryModal);
+
+    document.getElementById('summaryModal').addEventListener('click', (e) => {
+      if (e.target.id === 'summaryModal') closeSummaryModal();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (confirm('Clear all entered text and reset your worksheet?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        ['studentName', 'selectedBrand', 'campaignName', 'answer-1', 'answer-2', 'answer-3', 'answer-4', 'answer-5'].forEach(id => {
+          document.getElementById(id).value = '';
+        });
+        document.querySelectorAll('#misalignmentChips .chip').forEach(c => c.classList.remove('selected'));
+        updateAllMetrics();
+        goToSection(1);
+        showToast('Worksheet cleared.');
+      }
+    });
+
+    // Boot
+    loadState();
+  </script>
+</body>
+</html>
